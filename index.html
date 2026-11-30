@@ -16,10 +16,6 @@
   --accent:#7df9ff;
 }
 
-a {
-  color: white;
-}
-	
 *{
   box-sizing:border-box;
   user-select:none;
@@ -70,12 +66,15 @@ body {
 }
 
 .corner{
-  position: absolute;
-  top: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
-	z-index: 1000;
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  color:rgba(255,255,255,.25);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  transform:translateX(-50%);
+  z-index:50;
 }
 
 .cube-wrap{
@@ -301,8 +300,9 @@ body {
 </style>
 </head>
 <body>
-<div class="corner"><a href="https://winnicode.github.io/exp.html">Everything that can happen, will happen</a></div>
+
 <div id="tunnelPortal"></div>
+
 <div class="stage" id="stage">
   <div class="hint" id="hint"></div>
   <div class="cube-wrap" id="cubeWrap">
@@ -323,14 +323,14 @@ body {
         <span class="face-label">Ideas</span>
       </div>
       <div class="face bottom" data-page="other">
-        <span class="face-label">Other</span> 
+        <span class="face-label">Other</span>
       </div>
     </div>
   </div>
   <div class="face-content" id="faceContent"></div>
 </div>
 
-
+<div class="corner">Everything that can happen, will happen</div>
 
 <script type="module" src="./tunnel.js"></script>
 
@@ -371,7 +371,7 @@ let autoSpinEnabled = true;
 
 const pages = {
   projects: { kicker: '01 / Selected Work', title: '', lead: '' },
-  about: { kicker: '02 / About', title: 'About', lead: "hello"  },
+  about: { kicker: '02 / About', title: 'About', lead: "Information and overview." },
   work: { kicker: '03 / Work', title: 'Work', lead: "Selected clients and roles." },
   contact: { kicker: '04 / Contact', title: 'Contact', lead: 'Email, socials and booking information.' },
   ideas: { kicker: '05 / Ideas', title: 'Ideas', lead: 'Experiments and future concepts.' },
